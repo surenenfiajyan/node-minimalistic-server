@@ -1763,6 +1763,7 @@ export class FileResponse extends Response {
 		}
 
 		const requestedFragment = await this.#getFragmentRequest(headers);
+		const data = await this.#retrieveFinalData(headers);
 
 		if (requestedFragment) {
 			return {
@@ -1773,8 +1774,6 @@ export class FileResponse extends Response {
 				'Cache-Control': 'no-store, no-cache, must-revalidate',
 			};
 		}
-
-		const data = await this.#retrieveFinalData(headers);
 
 		if (typeof data.body === 'function') {
 			return {

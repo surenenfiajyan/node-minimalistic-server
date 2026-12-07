@@ -1942,7 +1942,7 @@ ${urlPath ? `<a href="/${parentUrlPath}">Up</a><hr>` : ''}
 		}
 
 
-		yield `</body>`
+		yield `</body></html>`;
 
 	}
 
